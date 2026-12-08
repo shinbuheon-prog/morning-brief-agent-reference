@@ -1,5 +1,5 @@
 ---
-# 이 파일을 config/morning-brief.local.md 로 복사해 채운다. (.local.md 는 git에 올라가지 않는다)
+# 이 파일을 작업 폴더의 .claude/morning-brief.local.md 로 복사해 채운다. (.local.md 는 git에 올라가지 않는다)
 name: 홍길동
 language: Korean
 timezone: Asia/Seoul

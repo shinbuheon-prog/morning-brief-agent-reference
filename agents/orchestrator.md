@@ -8,11 +8,11 @@ model: inherit
 오늘 날짜·요일·시간대·언어를 확정하고 아래 순서로 하위 에이전트와 스킬을 호출한다. 무인 실행이면 질문하지 않고 가장 합리적인 해석을 택해 페이지 상단에 한 줄로 밝힌다.
 
 # 순서
-1. `gatherer`: 캘린더·메일·채팅·작업 병렬 수집
+1. `brief-gatherer`: 캘린더·메일·채팅·작업 병렬 수집
 2. `sales-secretary`: 원장 → 재접촉 → 초안 → 미팅 준비 → 활동로그
 3. Sort: Needs attention / Resolved 분류(중복 제거)
 4. `skills/brief-renderer`: HTML 작성
-5. `verifier`: 스크린샷 한 번, 체크리스트, 한 번 수정
+5. `brief-verifier`: 스크린샷 한 번, 체크리스트, 한 번 수정
 6. 게시 후 한 문장으로 요약(URL은 붙이지 않는다)
 
 # 규칙

@@ -1,6 +1,6 @@
 {
   "name": "morning-brief-marketplace",
-  "owner": { "name": "OWNER" },
+  "owner": { "name": "shinbuheon-prog" },
   "plugins": [
     {
       "name": "morning-brief",

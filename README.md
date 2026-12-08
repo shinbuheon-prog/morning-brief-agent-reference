@@ -23,10 +23,10 @@ flowchart LR
 
 ### A. 플러그인으로 쓰기
 ```
-/plugin marketplace add <owner>/morning-brief-agent-reference
+/plugin marketplace add shinbuheon-prog/morning-brief-agent-reference
 /plugin install morning-brief@morning-brief-marketplace
 ```
-1. `config/morning-brief.example.md`를 `config/morning-brief.local.md`로 복사해 이름·언어·원장 위치를 채운다.
+1. `config/morning-brief.example.md`를 작업 폴더의 `.claude/morning-brief.local.md`로 복사해(플러그인 폴더 안은 업데이트 때 덮어써지므로 쓰지 않는다) 이름·언어·원장 위치를 채운다.
 2. 캘린더·메일·채팅·시트 커넥터를 연결한다(`docs/connectors.md`).
 3. `/morning Sections: 오늘의 영업 3가지, 재접촉 대상, 오늘 고객 미팅 준비, 활동로그 붙여넣기`로 실행하고, 결과를 확인한 뒤 `schedules/morning-weekday.md`로 스케줄에 올린다.
 
@@ -44,10 +44,11 @@ flowchart LR
 | `config/` | 환경별 설정 예시(`.local.md`는 git 제외) |
 | `docs/architecture.md` | 계층, 데이터 흐름, 실행 모드(대화형/무인) |
 | `docs/data-contracts.md` | 스킬 사이를 오가는 JSON 형태 |
+| `docs/connectors.md` | 커넥터 역할 매핑(캘린더·메일·채팅·작업·원장) |
 | `docs/guardrails.md` | 절대 규칙, 프롬프트 인젝션 방어, 무인 실행 원칙 |
 | `docs/design-system.md` | 페이지 계약, 토큰, 접근성·반응형 |
-| `agents/` | 오케스트레이터·수집·영업비서·렌더·검증 에이전트 정의 |
-| `skills/` | 재사용 가능한 스킬(SKILL.md) 6종 |
+| `agents/` | 오케스트레이터·수집·영업 비서·검증 에이전트 4종 |
+| `skills/` | 재사용 가능한 스킬(SKILL.md) 7종 |
 | `schedules/morning-weekday.md` | 스케줄 작업 프롬프트 템플릿 |
 | `templates/brief.html` | 개인정보 없는 샘플 렌더 템플릿 |
 | `examples/sample-brief.md` | 익명화한 출력 예시 |
@@ -58,6 +59,8 @@ flowchart LR
 2. `skills/`를 복사해 이름·원장 위치·언어를 자기 환경에 맞춘다.
 3. `schedules/morning-weekday.md`로 스케줄 작업을 만든다.
 4. 첫 실행은 대화형으로 돌려 렌더 결과를 확인한 뒤 무인 실행으로 전환한다.
+
+> 문서 경로(`docs/…`, `templates/…`)는 모두 플러그인(저장소) 루트 기준입니다.
 
 ## 설계 원칙
 
