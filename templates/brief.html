@@ -1,0 +1,81 @@
+<title>Morning Brief</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{
+  /* layout: two full-bleed bands; top = day shape + attention, bottom = sales sections */
+  --band-top:#F9F9F7; --band-bot:#FCFCFB; --rule:#E1E1DF;
+  --ink:#2E2C27; --ink-soft:#6B6A63; --ink-grey:#B4B3A8; --hair:#E4E3DC;
+  --clay:#C6613F; --clay-hover:#AE5133; --code-bg:#F1F0EA;
+  --serif:"Noto Serif KR","Nanum Myeongjo","Apple SD Gothic Neo","Batang",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Noto Sans Mono CJK KR",monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --band-top:#1C1B18; --band-bot:#201F1C; --rule:#34332F;
+  --ink:#ECEAE3; --ink-soft:#A3A196; --ink-grey:#5E5D56; --hair:#34332F;
+  --clay:#E0805D; --clay-hover:#EE9877; --code-bg:#272622; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --band-top:#1C1B18; --band-bot:#201F1C; --rule:#34332F;
+  --ink:#ECEAE3; --ink-soft:#A3A196; --ink-grey:#5E5D56; --hair:#34332F;
+  --clay:#E0805D; --clay-hover:#EE9877; --code-bg:#272622; color-scheme:dark}
+body{word-break:keep-all;background:var(--band-bot);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65}
+.band{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band.top{background:var(--band-top);border-bottom:1px solid var(--rule)}
+.band.bot{background:var(--band-bot)}
+.in{max-width:880px;margin:0 auto;padding-block:40px}
+.top .in{padding-bottom:44px}
+.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--ink-soft)}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(26px,5vw,38px);line-height:1.3;margin:10px 0 0;text-wrap:balance;letter-spacing:-.01em}
+a{color:var(--ink);text-decoration-color:var(--ink-grey);text-underline-offset:3px}
+a:hover{color:var(--clay-hover);text-decoration-color:var(--clay-hover)}
+a:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+svg.terrain{display:block;width:100%;height:auto;margin-top:28px}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:20px}
+.act{border-top:1px solid var(--hair);padding-top:10px}
+.act .t{font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.act p{margin:4px 0 0;font-size:14px}
+h2{font-family:var(--serif);font-weight:600;font-size:20px;margin:44px 0 12px}
+.top h2:first-of-type{margin-top:40px}
+ol.list{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:14px}
+ol.list li{counter-increment:n;display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px}
+ol.list li::before{content:counter(n);color:var(--ink-grey);font-variant-numeric:tabular-nums}
+ol.list li.clay::before{color:var(--clay)}
+ol.list b{font-weight:650}
+ol.list .sub{display:block;color:var(--ink-soft);font-size:14px}
+.sec h2{margin-top:0;padding-top:0}
+.sec{padding-block:30px;border-top:1px solid var(--hair)}
+.sec:first-child{border-top:0;padding-top:0}
+.note{color:var(--ink-soft);font-size:13px;margin:0 0 12px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th{font-weight:500;color:var(--ink-soft);font-size:12px;letter-spacing:.04em;text-align:left;padding:6px 12px 6px 0;border-bottom:1px solid var(--hair)}
+td{padding:9px 12px 9px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+td.n{font-variant-numeric:tabular-nums}
+.sec p{margin:0 0 10px;max-width:65ch}
+pre.paste{background:var(--code-bg);font-family:var(--mono);font-size:12.5px;line-height:1.7;padding:14px 16px;margin:0;overflow-x:auto;white-space:pre;user-select:all}
+.foot{font-size:12px;color:var(--ink-soft);margin-top:28px}
+@media (max-width:640px){.acts{grid-template-columns:1fr;gap:14px}.in{padding-block:28px}}
+</style>
+
+<!-- 모든 {{...}} 값은 이스케이프한 평문으로 채운다 -->
+<div class="band top"><div class="in">
+  <div class="eyebrow">{{날짜 · 요일 · 이름}}</div>
+  <h1>{{헤드라인: 하루의 형태 또는 그날의 한 가지}}</h1>
+  <svg class="terrain" viewBox="0 0 840 170" role="img" aria-label="{{하루 형태 설명}}">
+    <line x1="0" y1="140" x2="840" y2="140" stroke="var(--hair)" stroke-width="1"/>
+    <path d="M0 122 C200 118 380 100 540 62 C640 36 740 60 840 90" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="540" cy="62" r="6" fill="var(--clay)"/>
+  </svg>
+  <div class="acts">
+    <div class="act"><div class="t">{{시간 범위}}</div><p>{{한 문장}}</p></div>
+    <div class="act"><div class="t">{{시간 범위}}</div><p>{{한 문장}}</p></div>
+    <div class="act"><div class="t">{{시간 범위}}</div><p>{{한 문장}}</p></div>
+  </div>
+  <h2>Needs attention</h2>
+  <ol class="list"><li class="clay"><span><b><a href="{{https URL}}">{{제목 ≤10단어}}</a></b><span class="sub">{{출처와 핵심 한 문장}}</span></span></li></ol>
+  <h2>Resolved</h2>
+  <ol class="list"><li><span><b>{{제목}}</b><span class="sub">{{무엇이 닫혔는지}}</span></span></li></ol>
+</div></div>
+<div class="band bot"><div class="in">
+  <section class="sec"><h2>{{Sections 항목 제목}}</h2><p>{{내용 또는 목록·표}}</p></section>
+</div></div>
