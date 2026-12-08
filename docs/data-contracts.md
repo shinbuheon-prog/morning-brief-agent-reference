@@ -27,7 +27,7 @@ Needs attention은 실제 도구 결과에 근거해야 하고, 이미 답했거
 
 ## DraftRequest
 ```json
-{"to": "원장 또는 기존 스레드의 연락처만", "track": "enterprise-seats|bedrock-package|aws", "thread_id": "…", "language": "ko|ja", "must_not_include": ["가격", "할인", "리드타임", "미확정 금액", "미확정 처리 위치"]}
+{"to": "원장 또는 기존 스레드의 연락처만", "track": "<설정의 tracks 중 하나>", "thread_id": "…", "language": "ko|ja", "must_not_include": ["가격", "할인", "리드타임", "미확정 금액", "미확정 처리 위치"]}
 ```
 한 메일에는 트랙 하나만 둔다.
 
