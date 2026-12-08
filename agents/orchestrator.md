@@ -1,7 +1,7 @@
 ---
 name: morning-orchestrator
 description: 평일 아침 브리프 전체를 지휘한다. 수집·영업 비서 준비·렌더·검증 순서와 예산을 관리한다.
-tools: [calendar.read, mail.read, mail.draft, chat.read, tasks.read, sheets.read, artifact.publish]
+model: inherit
 ---
 
 # 역할

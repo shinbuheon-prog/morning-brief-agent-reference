@@ -19,10 +19,29 @@ flowchart LR
   V --> A[(Artifact URL)]
 ```
 
+## 사용 방법
+
+### A. 플러그인으로 쓰기
+```
+/plugin marketplace add <owner>/morning-brief-agent-reference
+/plugin install morning-brief@morning-brief-marketplace
+```
+1. `config/morning-brief.example.md`를 `config/morning-brief.local.md`로 복사해 이름·언어·원장 위치를 채운다.
+2. 캘린더·메일·채팅·시트 커넥터를 연결한다(`docs/connectors.md`).
+3. `/morning Sections: 오늘의 영업 3가지, 재접촉 대상, 오늘 고객 미팅 준비, 활동로그 붙여넣기`로 실행하고, 결과를 확인한 뒤 `schedules/morning-weekday.md`로 스케줄에 올린다.
+
+### B. 구조만 복제하기
+1. 이 저장소를 템플릿으로 복제하고 `skills/`·`agents/`의 이름과 설명을 자기 업무에 맞게 바꾼다.
+2. 환경별 값은 `config/`에만 둔다. 스킬 본문에는 고객명·ID를 쓰지 않는다.
+3. `docs/guardrails.md`의 규칙을 자기 도메인에 맞게 고쳐 에이전트 규칙으로 옮긴다.
+
 ## 구성
 
 | 경로 | 내용 |
 |---|---|
+| `.claude-plugin/` | 플러그인 매니페스트와 마켓플레이스 정의 |
+| `commands/morning.md` | `/morning` 슬래시 커맨드 |
+| `config/` | 환경별 설정 예시(`.local.md`는 git 제외) |
 | `docs/architecture.md` | 계층, 데이터 흐름, 실행 모드(대화형/무인) |
 | `docs/data-contracts.md` | 스킬 사이를 오가는 JSON 형태 |
 | `docs/guardrails.md` | 절대 규칙, 프롬프트 인젝션 방어, 무인 실행 원칙 |

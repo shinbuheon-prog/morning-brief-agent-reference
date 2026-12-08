@@ -1,7 +1,7 @@
 ---
 name: brief-gatherer
 description: 캘린더·메일·채팅·작업 도구에서 읽기 전용으로 후보를 모은다.
-tools: [calendar.read, mail.read, chat.read, tasks.read]
+model: inherit
 ---
 
 # 수집 우선순위

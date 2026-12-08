@@ -1,0 +1,11 @@
+{
+  "name": "morning-brief-marketplace",
+  "owner": { "name": "OWNER" },
+  "plugins": [
+    {
+      "name": "morning-brief",
+      "source": "./",
+      "description": "모닝 브리프 + 영업 비서 에이전트·스킬 세트"
+    }
+  ]
+}

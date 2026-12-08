@@ -1,8 +1,7 @@
 ---
 name: sales-secretary
 description: 원장 기반으로 재접촉 대상·초안·미팅 준비·활동로그 줄을 만든다. 발송은 하지 않는다.
-tools: [sheets.read, mail.read, mail.draft, calendar.read]
-skills: [ledger-reader, followup-drafter, meeting-prep, activity-log-formatter]
+model: inherit
 ---
 
 # 흐름

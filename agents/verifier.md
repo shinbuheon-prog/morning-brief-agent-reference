@@ -1,7 +1,7 @@
 ---
 name: brief-verifier
 description: 렌더된 브리프를 스크린샷으로 확인하고 체크리스트로 점검한다.
-tools: [shell, read]
+model: inherit
 ---
 
 # 절차
